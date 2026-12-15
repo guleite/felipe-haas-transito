@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-felipe-900.webp" imagesrcset="assets/img/hero-felipe-900.webp 900w, assets/img/hero-felipe-1600.webp 1600w" imagesizes="(min-width: 900px) 58vw, 100vw">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/css/style.css">
 
   <script type="application/ld+json">
@@ -64,24 +65,26 @@
         WhatsApp
       </a>
     </div>
+    <span class="topo__progresso" aria-hidden="true"><i data-progresso-pagina></i></span>
   </header>
 
   <main id="conteudo">
 
     <!-- ============ HERO ============ -->
-    <section class="hero" id="topo" aria-labelledby="hero-titulo">
+    <section class="hero" id="topo" aria-labelledby="hero-titulo" data-luz>
       <div class="hero__foto">
         <img src="assets/img/hero-felipe-900.webp"
              srcset="assets/img/hero-felipe-900.webp 900w, assets/img/hero-felipe-1600.webp 1600w"
              sizes="(min-width: 900px) 58vw, 100vw"
              alt="Felipe Raúl Haas, de terno escuro, ajusta o punho da camisa e olha para a câmera"
-             width="1600" height="2000" fetchpriority="high">
+             width="1600" height="1986" fetchpriority="high" data-paralaxe="0.12">
         <span class="hero__farol" aria-hidden="true"></span>
+        <span class="luz-cursor" aria-hidden="true"></span>
         <p class="hero__assina">Felipe Raúl Haas<br>Advogado, OAB/RS 107.991</p>
       </div>
 
       <div class="hero__texto">
-        <h1 id="hero-titulo">Caiu no bafômetro?<br>A sua CNH tem defesa.</h1>
+        <h1 id="hero-titulo"><span class="h-linha"><span>Caiu no bafômetro?</span></span> <span class="h-linha"><span>A sua CNH tem defesa.</span></span></h1>
         <p class="hero__sub">Lei Seca e recusa ao teste, suspensão e cassação da CNH, pontos e multas. Uma defesa conduzida por advogado criminalista, porque o bafômetro também pode virar processo criminal.</p>
         <div class="acoes">
           <a class="btn btn--claro" href="https://wa.me/5551981079736" data-wa="Olá, Felipe. Caí na Lei Seca e preciso de orientação sobre a minha CNH." target="_blank" rel="noopener">
@@ -148,9 +151,9 @@
             </a>
           </div>
           <dl class="emjogo" aria-label="O que está em jogo na Lei Seca">
-            <div><dt>R$ 2.934,70</dt><dd>de multa, no teste positivo ou na recusa</dd></div>
-            <div><dt>12 meses</dt><dd>de suspensão do direito de dirigir</dd></div>
-            <div><dt>0,3 mg/L</dt><dd>a partir desta medição, o caso também pode ser crime (art. 306 do CTB)</dd></div>
+            <div><dt data-conta="2934.70" data-casas="2" data-prefixo="R$ ">R$ 2.934,70</dt><dd>de multa, no teste positivo ou na recusa</dd></div>
+            <div><dt data-conta="12" data-sufixo=" meses">12 meses</dt><dd>de suspensão do direito de dirigir</dd></div>
+            <div><dt data-conta="0.3" data-casas="1" data-sufixo=" mg/L">0,3 mg/L</dt><dd>a partir desta medição, o caso também pode ser crime (art. 306 do CTB)</dd></div>
           </dl>
         </article>
 
@@ -188,14 +191,14 @@
     <section class="prazo" id="prazo" aria-labelledby="prazo-titulo">
       <div class="prazo__foto">
         <img src="assets/img/prazo-relogio-900.webp"
-             srcset="assets/img/prazo-relogio-900.webp 900w, assets/img/prazo-relogio-1800.webp 1800w"
+             srcset="assets/img/prazo-relogio-900.webp 900w, assets/img/prazo-relogio-1600.webp 1600w"
              sizes="(min-width: 900px) 50vw, 100vw"
-             alt="Mão de Felipe Haas ajustando o relógio no punho do terno" width="1800" height="1013" loading="lazy">
+             alt="Mão de Felipe Haas ajustando o relógio no punho do terno" width="1600" height="2385" loading="lazy" data-paralaxe="0.1">
       </div>
       <div class="prazo__texto">
         <h2 id="prazo-titulo">O prazo começa a correr na notificação.</h2>
         <p class="prazo__lead">Cada carta do Detran abre uma janela de defesa. Quando o prazo passa em branco, aquela etapa se fecha e o processo avança para a seguinte.</p>
-        <ol class="linha">
+        <ol class="linha" data-linha-prazo>
           <li><strong>A abordagem</strong><span>O agente lavra o auto de infração na blitz.</span></li>
           <li><strong>Notificação de autuação</strong><span>O órgão tem até 30 dias para expedir. Ela abre a defesa prévia.</span></li>
           <li><strong>Notificação de penalidade</strong><span>Abre o recurso à JARI, em prazo não inferior a 30 dias.</span></li>
@@ -382,18 +385,22 @@
     </section>
 
     <!-- ============ NA MÍDIA ============ -->
-    <section class="sec sec--noite midia" id="midia" aria-labelledby="midia-titulo">
-      <div class="wrap midia__grade">
-        <div class="midia__lado">
+    <section class="midia" id="midia" aria-labelledby="midia-titulo">
+      <div class="midia__retrato">
+        <div class="midia__retrato-fixo">
+          <img src="assets/img/midia-felipe-900.webp" srcset="assets/img/midia-felipe-900.webp 900w, assets/img/midia-felipe-1600.webp 1600w" sizes="(min-width: 900px) 42vw, 100vw" alt="Felipe Raúl Haas de perfil, em retrato de estúdio com luz lateral" width="1600" height="2385" loading="lazy" data-midia-foto>
+          <span class="midia__feixe" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="midia__conteudo">
+        <header class="midia__cab">
           <h2 id="midia-titulo">Felipe na mídia</h2>
           <p class="midia__traj">Mais de uma década de advocacia criminal, defesas conduzidas em seis estados e no Distrito Federal, artigos publicados no Conjur e no Migalhas e casos acompanhados pela imprensa regional e nacional. É essa trajetória que chega ao seu processo de trânsito.</p>
           <ul class="veiculos veiculos--lista" aria-label="Veículos">
             <li>Veja</li><li>O Globo</li><li>g1</li><li>GZH</li><li>Conjur</li><li>Migalhas</li><li>Gaz</li><li>Portal Arauto</li>
           </ul>
-          <figure class="midia__perfil">
-            <img src="assets/img/midia-perfil-700.webp" srcset="assets/img/midia-perfil-700.webp 700w, assets/img/midia-perfil-1200.webp 1200w" sizes="(min-width: 900px) 30vw, 80vw" alt="Felipe Haas de perfil, em fotografia de estúdio com luz lateral" width="1200" height="1500" loading="lazy">
-          </figure>
-        </div>
+        </header>
 
         <div class="midia__recortes">
           <a class="recorte recorte--alto" href="https://veja.abril.com.br/brasil/operacao-mira-agencia-de-turismo-que-vendeu-pacotes-com-ingressos-falsos-para-a-copa/" target="_blank" rel="noopener">
@@ -440,7 +447,7 @@
     <section class="sec sec--azul sobre" id="sobre" aria-labelledby="sobre-titulo">
       <div class="wrap sobre__grade">
         <figure class="sobre__foto">
-          <img src="assets/img/sobre-felipe-800.webp" srcset="assets/img/sobre-felipe-800.webp 800w, assets/img/sobre-felipe-1400.webp 1400w" sizes="(min-width: 900px) 42vw, 100vw" alt="Felipe Raúl Haas sentado em poltrona de couro, de colete e camisa social" width="1400" height="1750" loading="lazy">
+          <img src="assets/img/sobre-felipe-800.webp" srcset="assets/img/sobre-felipe-800.webp 800w, assets/img/sobre-felipe-1400.webp 1400w" sizes="(min-width: 900px) 42vw, 100vw" alt="Felipe Raúl Haas sentado em poltrona de couro, de colete e camisa social" width="1400" height="1738" loading="lazy" data-paralaxe="0.08">
         </figure>
         <div class="sobre__texto">
           <h2 id="sobre-titulo">Felipe Raúl Haas</h2>
@@ -552,9 +559,10 @@
     </section>
 
     <!-- ============ CTA FINAL ============ -->
-    <section class="final" aria-labelledby="final-titulo">
+    <section class="final" aria-labelledby="final-titulo" data-luz>
       <div class="final__foto">
-        <img src="assets/img/cta-felipe-900.webp" srcset="assets/img/cta-felipe-900.webp 900w, assets/img/cta-felipe-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" alt="Retrato de Felipe Haas com metade do rosto iluminada" width="1600" height="2400" loading="lazy">
+        <img src="assets/img/cta-felipe-900.webp" srcset="assets/img/cta-felipe-900.webp 900w, assets/img/cta-felipe-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" alt="Retrato de Felipe Haas com metade do rosto iluminada" width="1600" height="1986" loading="lazy" data-paralaxe="0.1">
+        <span class="luz-cursor" aria-hidden="true"></span>
       </div>
       <div class="final__texto">
         <h2 id="final-titulo">A notificação chegou? O prazo já está correndo.</h2>
@@ -616,5 +624,6 @@
   </svg>
 
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/movimento.js" defer></script>
 </body>
 </html>
