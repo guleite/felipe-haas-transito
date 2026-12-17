@@ -46,6 +46,31 @@
     document.querySelectorAll('#diagnostico, .final, .rodape').forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- Título do topo termina junto com os botões (computador) ---------- */
+  var heroTexto = document.querySelector('.hero__texto');
+  var telaGrande = window.matchMedia('(min-width: 900px)');
+  function ajustaTitulo() {
+    if (!heroTexto) return;
+    var h1 = heroTexto.querySelector('h1');
+    var botoes = heroTexto.querySelectorAll('.acoes > *');
+    h1.style.fontSize = '';
+    if (!telaGrande.matches || botoes.length < 2) return;
+    var ini = botoes[0].getBoundingClientRect();
+    var fim = botoes[botoes.length - 1].getBoundingClientRect();
+    if (Math.abs(ini.top - fim.top) > 2) return;          /* botões empilhados: fica o tamanho do CSS */
+    var cs = getComputedStyle(h1);
+    var fs = parseFloat(cs.fontSize);
+    var ls = parseFloat(cs.letterSpacing) || 0;             /* o espaçamento depois do ponto não aparece */
+    var maior = 0;
+    h1.querySelectorAll('.h-linha > span').forEach(function (s) {
+      maior = Math.max(maior, s.getBoundingClientRect().width);
+    });
+    if (maior > ls) h1.style.fontSize = (fs * (fim.right - ini.left) / (maior - ls)).toFixed(2) + 'px';
+  }
+  ajustaTitulo();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustaTitulo);
+  window.addEventListener('resize', ajustaTitulo);
+
   /* ==========================================================================
      Ficha do caso (quiz)
      ========================================================================== */

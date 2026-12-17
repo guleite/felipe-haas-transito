@@ -1096,15 +1096,17 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
 
 /* ==========================================================================
    Título do topo em duas linhas (17/12)
-   Pedido: título um pouco maior, "Caiu no bafômetro?" na primeira linha e
-   "A sua CNH tem defesa." na segunda, e o texto de baixo na mesma largura,
-   ocupando o espaço vazio do centro.
-   A coluna do texto tem a largura do título (min-content com nowrap), e o
-   parágrafo e os botões se ajustam a ela. O título termina por volta de 56%
-   da tela, antes do rosto na foto. No celular as frases seguem quebrando.
+   Pedido: "Caiu no bafômetro?" na primeira linha e "A sua CNH tem defesa." na
+   segunda, com o título e o texto terminando junto com o fim dos botões.
+   A coluna tem a largura dos dois botões lado a lado (max-content). Título e
+   texto não entram nessa conta (width 0 + min-width 100%) e preenchem a coluna.
+   O tamanho do título é afinado em main.js para a segunda linha medir
+   exatamente essa largura; 2.95rem é o valor aproximado antes do ajuste.
+   No celular as frases seguem quebrando.
    ========================================================================== */
 @media (min-width: 900px) {
-  .hero h1 { font-size: clamp(2.25rem, 3.7vw, 3.5rem); white-space: nowrap; }
-  .hero__texto { display: grid; grid-template-columns: min-content; }
+  .hero__texto { display: grid; grid-template-columns: max-content; }
   .hero__texto > *, .hero__sub { max-width: none; }
+  .hero h1 { font-size: 2.95rem; white-space: nowrap; }
+  .hero h1, .hero__sub { width: 0; min-width: 100%; }
 }
