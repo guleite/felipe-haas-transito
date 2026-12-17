@@ -1093,3 +1093,18 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
   .depo__item--maior blockquote { font-size: 1.2rem; }
   .final h2 { font-size: clamp(1.75rem, 7.4vw, 2.2rem); }
 }
+
+/* ==========================================================================
+   Título do topo em duas linhas (17/12)
+   Pedido: título um pouco maior, "Caiu no bafômetro?" na primeira linha e
+   "A sua CNH tem defesa." na segunda, e o texto de baixo na mesma largura,
+   ocupando o espaço vazio do centro.
+   A coluna do texto tem a largura do título (min-content com nowrap), e o
+   parágrafo e os botões se ajustam a ela. O título termina por volta de 56%
+   da tela, antes do rosto na foto. No celular as frases seguem quebrando.
+   ========================================================================== */
+@media (min-width: 900px) {
+  .hero h1 { font-size: clamp(2.25rem, 3.7vw, 3.5rem); white-space: nowrap; }
+  .hero__texto { display: grid; grid-template-columns: min-content; }
+  .hero__texto > *, .hero__sub { max-width: none; }
+}
