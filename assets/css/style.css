@@ -1,6 +1,6 @@
 /* ==========================================================================
    Felipe Raúl Haas | Trânsito e Lei Seca
-   Direção: luz de farol sobre fundo azul profundo. Sora (títulos) + Times (texto),
+   Direção: luz de farol sobre fundo azul profundo. Sora (títulos) + Inter (texto, sem serifa),
    como no manual da marca. O âmbar só aparece onde existe prazo.
    ========================================================================== */
 
@@ -19,7 +19,7 @@
   --linha-e: rgba(209, 209, 209, .16);
   --linha-c: rgba(26, 32, 45, .18);
 
-  --serif: "Times New Roman", Tinos, Times, serif;
+  --texto: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --sans: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --fs-corpo: 1.25rem;   /* 20px */
@@ -41,7 +41,7 @@ body {
   margin: 0;
   background: var(--azul);
   color: var(--marmore);
-  font: 400 var(--fs-corpo)/1.62 var(--serif);
+  font: 400 var(--fs-corpo)/1.62 var(--texto);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -397,7 +397,7 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
 .campo em { font-style: normal; color: var(--nevoa); }
 .campo input {
   width: 100%; min-height: 58px; padding: 14px 16px;
-  font: 400 1.25rem/1.3 var(--serif); color: var(--branco);
+  font: 400 1.25rem/1.3 var(--texto); color: var(--branco);
   background: rgba(242, 243, 245, .05); border: 1px solid var(--linha-e); border-radius: 0;
 }
 .campo input::placeholder { color: #6f788a; }
@@ -930,12 +930,15 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
    entre colunas.
    Celular: texto nunca abaixo de 18px; títulos menores e mais espaço entre os
    blocos.
+   17/12: textos em Inter (sem serifa). A Inter parece maior que a Times no mesmo
+   tamanho, por isso o texto do computador foi para 16px e as frases em itálico
+   diminuíram.
    Para voltar ao tamanho anterior, basta apagar este bloco.
    ========================================================================== */
 @media (min-width: 900px) {
   :root {
-    --fs-corpo: 1.125rem;   /* 18px (era 20) */
-    --fs-s: 1rem;           /* 16px (era 17) */
+    --fs-corpo: 1rem;       /* 16px em Inter (era 20 em Times) */
+    --fs-s: .9375rem;       /* 15px em Inter (era 17 em Times) */
     --fs-xs: .875rem;       /* 14px (era 15) */
     --fs-ui: .9375rem;      /* 15px (era 16) */
     --wrap: 1320px;
@@ -949,7 +952,7 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
   .btn { min-height: 50px; padding: .85em 1.4em; }
   .btn--sm { min-height: 40px; font-size: .875rem; }
   .cab { max-width: 720px; margin-bottom: clamp(56px, 7vw, 96px); }
-  .cab p { font-size: 1.1875rem; }
+  .cab p { font-size: 1.125rem; }
   .topo__in { height: 76px; }
   .topo__marca img { width: 104px; }
   .topo__nav { gap: 34px; }
@@ -958,7 +961,7 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
   /* hero */
   .hero__texto > * { max-width: 600px; }
   .hero h1 { margin-bottom: 32px; }
-  .hero__sub { font-size: 1.1875rem; margin-bottom: 44px; max-width: 520px; }
+  .hero__sub { font-size: 1.125rem; margin-bottom: 44px; max-width: 520px; }
   .hero__assina { font-size: .75rem; }
   .hero__imprensa { gap: 32px; padding: 32px 0 44px; }
   .veiculos { gap: 10px 38px; }
@@ -968,7 +971,7 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
   .falas .wrap { max-width: 1180px; }
   .falas__abre { font-size: clamp(1.05rem, 1.4vw, 1.3rem); }
   .falas__lista li { gap: 64px; padding: clamp(24px, 3vw, 40px) 0; }
-  .falas__lista q { font-size: clamp(1.8rem, 3.4vw, 3.1rem); }
+  .falas__lista q { font-size: clamp(1.5rem, 2.8vw, 2.5rem); }
   .falas__fecha { margin: clamp(44px, 6vw, 80px) 0 40px; font-size: clamp(1.2rem, 1.9vw, 1.7rem); }
 
   /* situações */
@@ -980,7 +983,7 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
 
   /* prazo */
   .prazo h2 { margin-bottom: 28px; }
-  .prazo__lead { font-size: 1.1875rem; margin-bottom: 48px; }
+  .prazo__lead { font-size: 1.125rem; margin-bottom: 48px; }
   .linha li { padding-bottom: 30px; }
   .linha strong { font-size: 1rem; }
 
@@ -991,18 +994,18 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
   .passo legend, .pausa__abre { font-size: clamp(1.3rem, 1.8vw, 1.7rem); margin-bottom: 32px; }
   .opcoes { gap: 14px; }
   .opcao { padding: 16px 20px; min-height: 76px; }
-  .opcao__t { font-size: 1.125rem; }
+  .opcao__t { font-size: 1rem; }
   .opcao__r { font-size: .8125rem; }
   .pausa__lista strong { font-size: .9375rem; }
   .dias__num { font-size: clamp(2.8rem, 5.5vw, 4.4rem); }
   .chip { min-height: 40px; font-size: .875rem; }
-  .campo input { min-height: 52px; font-size: 1.125rem; }
+  .campo input { min-height: 52px; font-size: 1rem; }
   .check { width: 84px; height: 84px; }
   .fim__titulo { font-size: clamp(1.4rem, 2vw, 1.85rem); }
   .ficha { padding: clamp(32px, 3.4vw, 48px); }
   .ficha__topo img { width: 132px; }
   .ficha__linhas div { padding: 15px 0; }
-  .ficha__linhas dd { font-size: 1rem; }
+  .ficha__linhas dd { font-size: .9375rem; }
   .ficha__selo { min-height: 140px; }
   .selo { width: 100px; }
 
@@ -1016,7 +1019,7 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
   .midia__conteudo { padding: var(--sec) var(--pad) var(--sec) clamp(44px, 6vw, 112px); max-width: 960px; }
   .midia__cab { margin-bottom: clamp(52px, 6vw, 88px); }
   .midia h2 { font-size: clamp(2rem, 3.2vw, 3.1rem); margin-bottom: 32px; }
-  .midia__traj { font-size: 1.1875rem; margin-bottom: 40px; }
+  .midia__traj { font-size: 1.125rem; margin-bottom: 40px; }
   .veiculos--lista { gap: 14px 30px; padding: 28px 0; }
   .veiculos--lista li { font-size: .9375rem; }
   .midia__recortes { column-gap: 40px; }
@@ -1026,25 +1029,25 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
   .recorte__leg b { font-size: .9375rem; }
   .midia__mais a:not(.link) { gap: 28px; padding: 20px 0; }
   .midia__mais b { font-size: .9375rem; }
-  .midia__mais span { font-size: 1.0625rem; }
+  .midia__mais span { font-size: 1rem; }
 
   /* sobre */
   .sobre__grade { grid-template-columns: minmax(0, 4.5fr) minmax(0, 6fr); gap: clamp(48px, 9vw, 136px); }
   .sobre h2 { margin-bottom: 28px; }
-  .sobre__lead { font-size: 1.25rem; }
+  .sobre__lead { font-size: 1.1875rem; }
   .credenciais { margin: 40px 0; }
   .credenciais div { grid-template-columns: 140px minmax(0, 1fr); gap: 24px; padding: 18px 0; }
   .credenciais dt { font-size: .75rem; }
-  .sobre__lema { font-size: 1.1875rem; }
+  .sobre__lema { font-size: 1.0625rem; }
 
   /* depoimentos */
   .depo__grade { gap: 36px; }
   .depo__item { padding: 36px; gap: 28px; }
-  .depo__item blockquote { font-size: 1.0625rem; }
+  .depo__item blockquote { font-size: 1rem; }
   .depo__item blockquote::before { font-size: 2.6rem; }
   .depo__item figcaption { font-size: .875rem; }
   .depo__item--maior { padding: clamp(44px, 6vw, 80px); }
-  .depo__item--maior blockquote { font-size: clamp(1.3rem, 1.9vw, 1.75rem); }
+  .depo__item--maior blockquote { font-size: clamp(1.2rem, 1.7vw, 1.55rem); }
   .depo__item--maior blockquote::before { font-size: 3.6rem; }
 
   /* dúvidas */
@@ -1056,11 +1059,11 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
   .final__foto { min-height: 600px; }
   .final__texto { max-width: 680px; }
   .final h2 { font-size: clamp(1.9rem, 3vw, 2.9rem); margin-bottom: 30px; }
-  .final p { font-size: 1.1875rem; margin-bottom: 44px; max-width: 480px; }
+  .final p { font-size: 1.125rem; margin-bottom: 44px; max-width: 480px; }
   .contato { padding: clamp(72px, 9vw, 120px) 0; }
   .contato__grade { gap: 56px; }
   .contato h3 { font-size: .875rem; }
-  .contato p { font-size: 1.0625rem; }
+  .contato p { font-size: 1rem; }
   .rodape { padding: 64px 0 72px; }
   .rodape__in { gap: 56px; }
   .rodape__marca { width: 150px; }
@@ -1077,7 +1080,7 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
   .hero__sub { margin-bottom: 34px; }
   .falas__abre { font-size: 1.125rem; }
   .falas__lista li { padding: 26px 0; }
-  .falas__lista q { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+  .falas__lista q { font-size: clamp(1.45rem, 6.2vw, 1.9rem); }
   .falas__fecha { font-size: 1.3rem; }
   .destaque { padding: 36px 22px; }
   .destaque h3 { font-size: 1.25rem; }
@@ -1087,6 +1090,6 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
   .etapas { gap: 52px; }
   .midia h2 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
   .sobre__lead, .sobre__lema { font-size: 1.1875rem; }
-  .depo__item--maior blockquote { font-size: 1.25rem; }
+  .depo__item--maior blockquote { font-size: 1.2rem; }
   .final h2 { font-size: clamp(1.75rem, 7.4vw, 2.2rem); }
 }
