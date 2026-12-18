@@ -1110,3 +1110,33 @@ h3 { font-size: clamp(1.05rem, 1.3vw, 1.2rem); letter-spacing: .09em; line-heigh
   .hero h1 { font-size: 2.95rem; white-space: nowrap; }
   .hero h1, .hero__sub { width: 0; min-width: 100%; }
 }
+
+/* =========================================================
+   Na imprensa (18/12/2026)
+   Só matéria de trânsito com o nome do Felipe: o título da notícia e,
+   ao lado (embaixo no celular), a foto com a legenda que o cita.
+   ========================================================= */
+.imprensa__par { display: grid; gap: 20px; max-width: 980px; }
+.imprensa__print {
+  display: block; overflow: hidden; border-radius: 10px; border: 1px solid var(--linha-e);
+  background: #fff; text-decoration: none; transition: transform .25s ease, border-color .25s ease;
+}
+.imprensa__print:hover { transform: translateY(-3px); border-color: rgba(242, 243, 245, .5); }
+.imprensa__barra {
+  display: flex; align-items: center; gap: 6px; padding: 8px 14px;
+  background: #e9ebef; border-bottom: 1px solid #d5d8de; color: #4a5160; font: 400 var(--fs-xs)/1.2 var(--sans);
+}
+.imprensa__barra i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #c3c7cf; }
+.imprensa__barra i:last-of-type { margin-right: 6px; }
+.imprensa__print img { display: block; width: 100%; height: auto; }
+.imprensa__mais { margin: 28px 0 0; }
+@media (min-width: 900px) {
+  .imprensa__par { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .imprensa__print { display: flex; flex-direction: column; }
+  .imprensa__print img { margin-block: auto; }
+}
+@media (max-width: 899px) {
+  .imprensa__barra { font-size: 1.125rem; justify-content: center; } /* celular: mínimo de 18px */
+  .imprensa__par { margin-inline: auto; }
+  .imprensa__mais { text-align: center; }
+}
